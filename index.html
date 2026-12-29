@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anaayah's Perfect Home</title>
+<meta name="description" content="Walk through a three-storey glass mansion facing the Petronas Towers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 15V7l7-5 7 5v8z' fill='%2333363a'/%3E%3Cpath d='M4 9h3v3H4zm5 0h3v3H9z' fill='%23ffd2a0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="3D view of the house"></canvas>
+<div id="ui">
+  <main id="start">
+    <h1>Anaayah's<br>Perfect Home</h1>
+    <p>Three storeys of glass and dark grey, facing the Petronas Towers in Kuala Lumpur.</p>
+    <div class="row"><button id="enter" class="primary">Walk in</button><button id="tour">Choose a room</button></div>
+  </main>
+  <div id="load" role="status"><span id="loadword">Drawing the plans</span><div><i id="bar"></i></div></div>
+  <div id="room" aria-live="polite"></div>
+  <i id="dot"></i>
+  <button id="prompt"><kbd>E</kbd><span id="ptext"></span></button>
+  <nav id="tools">
+    <div class="seg" role="group" aria-label="Time of day"><button data-mode="day">Day</button><button data-mode="dusk">Dusk</button><button data-mode="night">Night</button></div>
+    <button id="bRooms" aria-expanded="false" aria-controls="rooms">Rooms</button>
+    <button id="bFly">Fly around</button>
+    <button id="bHelp">Help</button>
+    <button id="bQual" title="Picture quality">Fine</button>
+  </nav>
+  <aside id="rooms" aria-label="Rooms"><header><strong>Go to</strong><button id="closeRooms">Close</button></header><div id="places"></div></aside>
+  <section id="guide" aria-label="How to explore">
+    <p>Follow the path to the front door. Doors open as you reach them.</p>
+    <dl class="desk"><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk (hold Shift to hurry)</dd><dt>Mouse</dt><dd>Look around</dd><dt><kbd>E</kbd></dt><dd>Use what you are facing</dd><dt><kbd>M</kbd></dt><dd>Jump to any room</dd><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Day, dusk, night</dd><dt><kbd>Esc</kbd></dt><dd>Free the mouse</dd></dl>
+    <dl class="mob"><dt>Left thumb</dt><dd>Drag to walk</dd><dt>Right thumb</dt><dd>Drag to look around</dd><dt>Prompts</dt><dd>Tap to use things</dd><dt>Rooms</dt><dd>Jump to any room</dd></dl>
+    <button id="gotit">Got it</button>
+  </section>
+  <div id="joy"><i></i></div>
+  <div id="toast" role="status"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

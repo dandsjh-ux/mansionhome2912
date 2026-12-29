@@ -1,0 +1,6 @@
+// node tools/eval.mjs "<js expression using window.__m>" [query] : run code in the page headless and print the result
+import { createRequire } from 'node:module'; import path from 'node:path'; import os from 'node:os'; import fs from 'node:fs';
+const pp = createRequire(process.env.PPT || import.meta.url)('puppeteer-core'); let [code, q = 'test&dev&mode=dusk'] = process.argv.slice(2); if (fs.existsSync(code)) code = fs.readFileSync(code, 'utf8');
+const b = await (pp.launch || pp.default.launch)({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: 'new', protocolTimeout: 120000, args: ['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=d3d11'], defaultViewport: { width: 1600, height: 900 } });
+const p = await b.newPage(); await p.evaluateOnNewDocument(() => { Element.prototype.requestPointerLock = () => Promise.resolve(); }); p.on('pageerror', e => console.log('pageerror', e.message)); const t = Date.now(); await p.goto('http://localhost:8830/?' + q); await p.waitForFunction('window.__ready', { timeout: 60000 }); console.log('ready in', Date.now() - t, 'ms');
+console.log(JSON.stringify(await p.evaluate(`(async()=>{${code}})()`), null, 1)); await b.close();
